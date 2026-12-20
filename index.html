@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Kiểm Tra Cuối Học Kì 1 - Hóa Học 12 (2026 - 2027)</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-dark: #1e3a8a;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 260px);
+      color: var(--gray-800);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header.exam-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    header.exam-header .school {
+      font-size: 0.95rem;
+      letter-spacing: 0.6px;
+      opacity: 0.9;
+      text-transform: uppercase;
+    }
+    header.exam-header h1 {
+      font-size: 1.65rem;
+      margin: 8px 0 6px;
+      font-weight: 700;
+    }
+    header.exam-header .meta {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .timer-box.urgent {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .progress-info {
+      font-size: 0.92rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--gray-600);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    .part-banner {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 24px 0 14px;
+    }
+    .part-banner h2 {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      margin-bottom: 2px;
+      border: none;
+      padding: 0;
+    }
+    .part-banner p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: #86efac; background: #f0fdf4; }
+    .q-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    label.opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    label.opt:hover {
+      background: var(--gray-50);
+      border-color: #93c5fd;
+    }
+    label.opt input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+    label.opt.is-right {
+      border-color: var(--success);
+      background: var(--success-bg);
+      font-weight: 600;
+    }
+    label.opt.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    table.tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    table.tf-table th, table.tf-table td {
+      border: 1px solid var(--gray-200);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.tf-table th {
+      background: var(--gray-100);
+      font-weight: 600;
+      text-align: center;
+    }
+    table.tf-table td.center {
+      text-align: center;
+      width: 72px;
+    }
+    tr.tf-right td { background: #f0fdf4; }
+    tr.tf-wrong td { background: #fef2f2; }
+
+    .sa-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .sa-input-row input {
+      width: 180px;
+      padding: 9px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .sa-input-row input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .explain {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+      color: var(--gray-800);
+    }
+    .explain.show { display: block; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 26px 0 10px;
+    }
+    button.btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    button.btn:active { transform: scale(0.98); }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+    }
+    button.btn-primary:hover { background: var(--primary-dark); }
+    button.btn-secondary {
+      background: #fff;
+      color: var(--gray-800);
+      border: 1px solid #cbd5e1;
+    }
+
+    #result-panel {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    #result-panel.show { display: block; }
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 6px 0;
+    }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    @media print {
+      .sticky-bar, .btn-row { display: none !important; }
+      body { background: #fff; }
+      .q-card, .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="exam-header">
+      <div class="school">TRƯỜNG THPT LÊ HỒNG PHONG &bull; NĂM HỌC 2026–2027</div>
+      <h1>ĐỀ KIỂM TRA CUỐI HỌC KÌ 1 – HÓA HỌC 12</h1>
+      <div class="meta">Thời gian làm bài: 45 phút &bull; Thang điểm: 10,0 điểm &bull; Mức độ: Phân hóa cao</div>
+    </header>
+
+    <div class="sticky-bar" id="sticky-bar">
+      <div class="timer-box" id="timer-box">⏱ Thời gian còn lại: <span id="timer">45:00</span></div>
+      <div class="progress-info" id="progress-info">Đã trả lời: 0 / 35 lệnh hỏi</div>
+    </div>
+
+    <div class="card">
+      <h2>Thông tin thí sinh</h2>
+      <div class="student-grid">
+        <div class="form-group">
+          <label for="student-name">Họ và tên</label>
+          <input type="text" id="student-name" placeholder="Nhập họ và tên..." />
+        </div>
+        <div class="form-group">
+          <label for="student-class">Lớp</label>
+          <input type="text" id="student-class" placeholder="Ví dụ: 12A1" />
+        </div>
+        <div class="form-group">
+          <label for="student-sbd">Số báo danh</label>
+          <input type="text" id="student-sbd" placeholder="Ví dụ: 120015" />
+        </div>
+      </div>
+    </div>
+
+    <div id="result-panel">
+      <h3>KẾT QUẢ BÀI LÀM</h3>
+      <div id="result-student" style="color:#475569; font-size:0.95rem; margin-top:4px;"></div>
+      <div class="score-big" id="total-score">0,00 / 10,00</div>
+      <div class="score-breakdown">
+        <div class="stat-box">Phần I (Nhiều lựa chọn)<strong id="score-p1">0,00 / 4,50</strong></div>
+        <div class="stat-box">Phần II (Đúng – Sai)<strong id="score-p2">0,00 / 3,00</strong></div>
+        <div class="stat-box">Phần III (Trả lời ngắn)<strong id="score-p3">0,00 / 2,50</strong></div>
+      </div>
+      <p style="margin-top:12px; font-size:0.9rem; color:#475569;">Đáp án và lời giải chi tiết đã được hiển thị bên dưới từng câu hỏi.</p>
+    </div>
+
+    <form id="exam-form">
+      <div class="part-banner">
+        <h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4,5 điểm)</h2>
+        <p>Thí sinh trả lời từ câu 1 đến câu 18. Mỗi câu hỏi thí sinh chỉ chọn một phương án. (0,25 điểm / câu)</p>
+      </div>
+      <div id="part1-container"></div>
+
+      <div class="part-banner">
+        <h2>PHẦN II. Câu trắc nghiệm đúng sai (3,0 điểm)</h2>
+        <p>Thí sinh trả lời từ câu 1 đến câu 3. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai. (0,25 điểm / lệnh hỏi)</p>
+      </div>
+      <div id="part2-container"></div>
+
+      <div class="part-banner">
+        <h2>PHẦN III. Câu trắc nghiệm yêu cầu trả lời ngắn (2,5 điểm)</h2>
+        <p>Thí sinh trả lời từ câu 1 đến câu 5. Mỗi câu trả lời đúng được 0,5 điểm.</p>
+      </div>
+      <div id="part3-container"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="submit-btn">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">In đề / Lưu PDF</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const part1Questions = [
+      {
+        id: "p1_1",
+        q: "Thành phần chính của xà phòng là muối sodium hoặc potassium của",
+        opts: ["A. acid vô cơ mạnh.", "B. acid béo.", "C. alkylbenzenesulfonic acid.", "D. amino acid."],
+        ans: 1,
+        exp: "Xà phòng có thành phần chính là muối sodium hoặc potassium của acid béo (ví dụ: CH₃[CH₂]₁₄COONa, CH₃[CH₂]₁₆COONa)."
+      },
+      {
+        id: "p1_2",
+        q: "Phát biểu nào sau đây đúng khi giải thích cơ chế giặt rửa của xà phòng và chất giặt rửa tổng hợp?",
+        opts: [
+          "A. Phần ưa nước là gốc hydrocarbon dài, dễ tan trong dầu mỡ.",
+          "B. Phần kị nước là nhóm –COO⁻ hoặc –OSO₃⁻, hướng ra phía nước.",
+          "C. Phần kị nước thâm nhập vào vết bẩn dầu mỡ, phần ưa nước hướng ra ngoài tiếp xúc với nước giúp tách vết bẩn khỏi bề mặt vải.",
+          "D. Xà phòng hoạt động tốt hơn chất giặt rửa tổng hợp trong nước cứng do tạo kết tủa kéo theo vết bẩn."
+        ],
+        ans: 2,
+        exp: "Trong nước, đầu kị nước (gốc hydrocarbon dài) tan vào dầu mỡ, đầu ưa nước (nhóm ion) hướng ra ngoài nước tạo micelle và cuốn trôi vết bẩn. Xà phòng giảm tác dụng trong nước cứng vì tạo kết tủa với Ca²⁺, Mg²⁺."
+      },
+      {
+        id: "p1_3",
+        q: "Trong tự nhiên, carbohydrate nào sau đây có nhiều trong mật ong và các loại quả chín ngọt?",
+        opts: ["A. Cellulose.", "B. Tinh bột.", "C. Fructose.", "D. Saccharose."],
+        ans: 2,
+        exp: "Fructose có nhiều trong mật ong (khoảng 40%) và các loại quả chín ngọt."
+      },
+      {
+        id: "p1_4",
+        q: "Saccharose có nhiều nhất trong thực vật nào sau đây?",
+        opts: ["A. Cây mía và củ cải đường.", "B. Quả nho chín.", "C. Hạt gạo và củ khoai tây.", "D. Bông nõn và gỗ."],
+        ans: 0,
+        exp: "Saccharose được sản xuất chủ yếu từ cây mía, củ cải đường và hoa thốt nốt."
+      },
+      {
+        id: "p1_5",
+        q: "Thí nghiệm nào sau đây chứng minh hồ tinh bột có phản ứng đặc trưng với iodine ở điều kiện thường?",
+        opts: [
+          "A. Nhỏ dung dịch I₂ vào hồ tinh bột thấy xuất hiện màu xanh tím.",
+          "B. Đun nóng tinh bột với dung dịch AgNO₃/NH₃ thấy có kết tủa bạc.",
+          "C. Cho tinh bột tác dụng với Cu(OH)₂ trong môi trường kiềm thấy dung dịch xanh lam.",
+          "D. Ngâm tinh bột trong nước Schweizer thấy tinh bột tan hoàn toàn."
+        ],
+        ans: 0,
+        exp: "Ở điều kiện thường, amylose trong tinh bột có cấu trúc xoắn hấp phụ phân tử I₂ tạo hợp chất có màu xanh tím đặc trưng."
+      },
+      {
+        id: "p1_6",
+        q: "Cho một pentapeptide X mạch hở có công thức Gly-Ala-Val-Gly-Ala. Đun nóng X với lượng dư dung dịch HCl thu được hỗn hợp sản phẩm hữu cơ gồm bao nhiêu muối?",
+        opts: ["A. 2.", "B. 3.", "C. 4.", "D. 5."],
+        ans: 1,
+        exp: "X được tạo từ 3 α-amino acid khác nhau là Gly, Ala và Val. Khi thủy phân hoàn toàn trong HCl dư thu được 3 muối: Gly·HCl, Ala·HCl và Val·HCl."
+      },
+      {
+        id: "p1_7",
+        q: "Tính chất vật lí chung của đa số các polymer ở điều kiện thường là",
+        opts: [
+          "A. chất lỏng dễ bay hơi, có nhiệt độ sôi xác định.",
+          "B. chất rắn không bay hơi, không có nhiệt độ nóng chảy xác định.",
+          "C. tan tốt trong nước và các dung môi phân cực mạnh.",
+          "D. dẫn điện và dẫn nhiệt tốt."
+        ],
+        ans: 1,
+        exp: "Đa số polymer là chất rắn, không bay hơi, không có nhiệt độ nóng chảy xác định (nóng chảy ở một khoảng nhiệt độ)."
+      },
+      {
+        id: "p1_8",
+        q: "Vật liệu nào sau đây thuộc loại tơ bán tổng hợp (nhân tạo)?",
+        opts: ["A. Tơ tằm.", "B. Tơ nylon-6,6.", "C. Tơ visco.", "D. Tơ nitron."],
+        ans: 2,
+        exp: "Tơ visco và tơ cellulose acetate là tơ bán tổng hợp (chế biến hóa học từ polymer thiên nhiên là cellulose)."
+      },
+      {
+        id: "p1_9",
+        q: "Polymer nào sau đây được dùng làm chất dẻo?",
+        opts: ["A. Poly(vinyl chloride).", "B. Cao su buna.", "C. Tơ capron.", "D. Len lông cừu."],
+        ans: 0,
+        exp: "Poly(vinyl chloride) (PVC) là chất dẻo thông dụng dùng làm ống nước, vỏ dây điện..."
+      },
+      {
+        id: "p1_10",
+        q: "Phản ứng điều chế cao su buna-S được thực hiện bằng cách đồng trùng hợp buta-1,3-diene với",
+        opts: ["A. acrylonitrile.", "B. styrene.", "C. isoprene.", "D. chloroprene."],
+        ans: 1,
+        exp: "Đồng trùng hợp buta-1,3-diene (CH₂=CH–CH=CH₂) với styrene (C₆H₅–CH=CH₂) thu được cao su buna-S."
+      },
+      {
+        id: "p1_11",
+        q: "Trong pin điện hóa Zn–Cu hoạt động ở điều kiện chuẩn, điện cực đóng vai trò là cathode (cực dương) là",
+        opts: ["A. thanh Zn nhúng trong ZnSO₄ 1 M.", "B. thanh Cu nhúng trong CuSO₄ 1 M.", "C. cầu muối KCl bão hòa.", "D. dây dẫn bằng đồng."],
+        ans: 1,
+        exp: "Vì E°(Cu²⁺/Cu) = +0,34 V > E°(Zn²⁺/Zn) = −0,76 V nên Cu là cực dương (cathode), nơi xảy ra sự khử Cu²⁺ thành Cu."
+      },
+      {
+        id: "p1_12",
+        q: "Ưu điểm nổi bật của pin nhiên liệu (fuel cell) so với acquy chì là",
+        opts: [
+          "A. giá thành rất rẻ và không cần cung cấp nhiên liệu liên tục.",
+          "B. hiệu suất chuyển hóa năng lượng cao và sản phẩm thân thiện môi trường (nước).",
+          "C. có khối lượng riêng rất lớn giúp ổn định thiết bị.",
+          "D. không cần chất xúc tác ở các điện cực."
+        ],
+        ans: 1,
+        exp: "Pin nhiên liệu hydrogen-oxygen có hiệu suất chuyển hóa năng lượng cao và chỉ thải ra nước nên rất thân thiện với môi trường."
+      },
+      {
+        id: "p1_13",
+        q: "Cho các cặp oxi hóa – khử và thế điện cực chuẩn: E°(Fe²⁺/Fe) = −0,44 V; E°(Cu²⁺/Cu) = +0,34 V; E°(Ag⁺/Ag) = +0,80 V. Dãy các ion kim loại sắp xếp theo chiều tính oxi hóa tăng dần là",
+        opts: [
+          "A. Fe²⁺ < Cu²⁺ < Ag⁺.",
+          "B. Ag⁺ < Cu²⁺ < Fe²⁺.",
+          "C. Cu²⁺ < Fe²⁺ < Ag⁺.",
+          "D. Fe²⁺ < Ag⁺ < Cu²⁺."
+        ],
+        ans: 0,
+        exp: "Giá trị E° càng lớn thì tính oxi hóa của dạng oxi hóa càng mạnh: −0,44 V < +0,34 V < +0,80 V ⇒ Fe²⁺ < Cu²⁺ < Ag⁺."
+      },
+      {
+        id: "p1_14",
+        q: "Biết E°(Zn²⁺/Zn) = −0,76 V và E°(Ag⁺/Ag) = +0,80 V. Suất điện động chuẩn của pin Galvani ghép bởi hai cặp oxi hóa – khử trên là",
+        opts: ["A. 0,04 V.", "B. 1,56 V.", "C. 1,10 V.", "D. −1,56 V."],
+        ans: 1,
+        exp: "E°pin = E°cathode − E°anode = +0,80 − (−0,76) = 1,56 V."
+      },
+      {
+        id: "p1_15",
+        q: "Ứng dụng nào sau đây là của phương pháp điện phân trong thực tiễn?",
+        opts: [
+          "A. Sản xuất phân đạm urea từ NH₃ và CO₂.",
+          "B. Mạ điện và tinh chế kim loại (như tinh luyện đồng).",
+          "C. Lên men rượu từ tinh bột.",
+          "D. Tổng hợp nhựa PE từ ethylene."
+        ],
+        ans: 1,
+        exp: "Mạ điện, tinh chế kim loại và sản xuất một số kim loại mạnh (Al, Na...) là những ứng dụng quan trọng của điện phân."
+      },
+      {
+        id: "p1_16",
+        q: "Trong công nghiệp sản xuất nhôm (Al), người ta điện phân nóng chảy chất nào sau đây?",
+        opts: ["A. AlCl₃.", "B. Al(OH)₃.", "C. Al₂O₃.", "D. Al₂(SO₄)₃."],
+        ans: 2,
+        exp: "Nhôm được sản xuất bằng phương pháp điện phân nóng chảy Al₂O₃ trong cryolite nóng chảy (Na₃AlF₆)."
+      },
+      {
+        id: "p1_17",
+        q: "Khi điện phân dung dịch CuSO₄ với các điện cực trơ (graphite), ở cathode xảy ra quá trình nào?",
+        opts: [
+          "A. 2H₂O → O₂ + 4H⁺ + 4e.",
+          "B. Cu²⁺ + 2e → Cu.",
+          "C. 2H₂O + 2e → H₂ + 2OH⁻.",
+          "D. SO₄²⁻ → S + 2O₂ + 2e."
+        ],
+        ans: 1,
+        exp: "Ở cathode (cực âm) xảy ra sự khử cation có tính oxi hóa mạnh hơn: Cu²⁺ + 2e → Cu."
+      },
+      {
+        id: "p1_18",
+        q: "Để tự điều chế nước Javel (chứa NaClO) tại phòng thí nghiệm bằng phương pháp điện phân dung dịch NaCl, người ta cần",
+        opts: [
+          "A. dùng bình điện phân có màng ngăn xốp để tách riêng Cl₂ và NaOH.",
+          "B. dùng bình điện phân không có màng ngăn để Cl₂ phản ứng với dung dịch NaOH.",
+          "C. dùng điện cực dương bằng kim loại Cu.",
+          "D. điện phân NaCl ở trạng thái nóng chảy."
+        ],
+        ans: 1,
+        exp: "Điện phân dung dịch NaCl không có màng ngăn với điện cực trơ: Cl₂ sinh ra ở anode hòa tan và phản ứng với NaOH sinh ra ở cathode tạo NaClO (nước Javel)."
+      }
+    ];
+
+    const part2Questions = [
+      {
+        id: "p2_1",
+        stem: "Câu 1 (Amine). Cho hai amine phổ biến là methylamine (CH₃NH₂) và aniline (C₆H₅NH₂).",
+        items: [
+          { key: "a", text: "Ở điều kiện thường, methylamine là chất khí, tan nhiều trong nước.", ans: true, exp: "Đúng. Các amine từ C1–C2 (như methylamine, dimethylamine, trimethylamine, ethylamine) là chất khí, tan tốt trong nước." },
+          { key: "b", text: "Aniline là amine bậc II vì có nhóm –NH₂ liên kết với vòng benzene.", ans: false, exp: "Sai. Bậc amine bằng số nguyên tử H trong NH₃ bị thay thế. Aniline (C₆H₅–NH₂) có 1 nguyên tử H bị thay thế nên là amine bậc I." },
+          { key: "c", text: "Nhúng giấy quỳ tím vào dung dịch methylamine thấy quỳ tím chuyển sang màu xanh.", ans: true, exp: "Đúng. Methylamine có tính base mạnh hơn NH₃, làm quỳ tím ẩm/dung dịch quỳ tím chuyển xanh." },
+          { key: "d", text: "Nhỏ nước bromine vào ống nghiệm chứa dung dịch aniline thấy tạo kết tủa màu trắng.", ans: true, exp: "Đúng. Phản ứng thế ở nhân thơm của aniline với nước Br₂ tạo 2,4,6-tribromoaniline kết tủa trắng." }
+        ]
+      },
+      {
+        id: "p2_2",
+        stem: "Câu 2 (Đại cương về polymer). Xét các loại polymer và phản ứng tổng hợp polymer.",
+        items: [
+          { key: "a", text: "Polymer là những hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ (mắc xích) liên kết với nhau.", ans: true, exp: "Đúng. Đây là định nghĩa cơ bản về polymer." },
+          { key: "b", text: "Các polymer như tinh bột, cellulose, poly(vinyl chloride) đều là polymer tổng hợp.", ans: false, exp: "Sai. Tinh bột và cellulose là polymer thiên nhiên; PVC là polymer tổng hợp." },
+          { key: "c", text: "Phản ứng lưu hóa cao su thuộc loại phản ứng tăng mạch (khâu mạch) polymer.", ans: true, exp: "Đúng. Lưu hóa cao su tạo cầu nối disulfide (–S–S–) giữa các mạch cao su, thuộc loại phản ứng tăng mạch." },
+          { key: "d", text: "Nylon-6,6 được điều chế bằng phản ứng trùng hợp từ hexamethylenediamine và adipic acid.", ans: false, exp: "Sai. Nylon-6,6 được điều chế bằng phản ứng trùng ngưng (có giải phóng H₂O), không phải trùng hợp." }
+        ]
+      },
+      {
+        id: "p2_3",
+        stem: "Câu 3 (Thế điện cực và nguồn điện hoá học). Xét pin Galvani Zn–Cu ở điều kiện chuẩn, biết E°(Zn²⁺/Zn) = −0,76 V và E°(Cu²⁺/Cu) = +0,34 V.",
+        items: [
+          { key: "a", text: "Cặp oxi hóa – khử Zn²⁺/Zn có giá trị thế điện cực chuẩn lớn hơn cặp Cu²⁺/Cu.", ans: false, exp: "Sai. −0,76 V < +0,34 V nên E°(Zn²⁺/Zn) nhỏ hơn E°(Cu²⁺/Cu)." },
+          { key: "b", text: "Trong pin Zn–Cu, ở mạch ngoài dòng electron di chuyển từ cực âm (Zn) sang cực dương (Cu).", ans: true, exp: "Đúng. Anode (Zn) bị oxi hóa nhường electron, electron đi qua dây dẫn ngoài sang cathode (Cu)." },
+          { key: "c", text: "Khi pin hoạt động, khối lượng thanh Zn giảm dần còn khối lượng thanh Cu tăng dần.", ans: true, exp: "Đúng. Zn → Zn²⁺ + 2e làm thanh Zn tan dần; Cu²⁺ + 2e → Cu bám vào thanh Cu." },
+          { key: "d", text: "Suất điện động chuẩn của pin Galvani Zn–Cu là 0,42 V.", ans: false, exp: "Sai. E°pin = +0,34 − (−0,76) = 1,10 V." }
+        ]
+      }
+    ];
+
+    const part3Questions = [
+      {
+        id: "p3_1",
+        q: "Đun nóng 17,6 gam ethyl acetate (CH₃COOC₂H₅) với dung dịch NaOH dư, hiệu suất phản ứng xà phòng hóa đạt 80%. Tính khối lượng muối sodium acetate (CH₃COONa) thu được theo đơn vị gam.",
+        ans: ["13.12", "13,12"],
+        exp: "n(CH₃COOC₂H₅) = 17,6 / 88 = 0,2 mol. Với H = 80%, n(CH₃COONa) = 0,2 × 0,8 = 0,16 mol. m(CH₃COONa) = 0,16 × 82 = 13,12 gam."
+      },
+      {
+        id: "p3_2",
+        q: "Lên men 36 gam glucose (C₆H₁₂O₆) thành ethanol (C₂H₅OH) với hiệu suất 75%. Tính thể tích khí CO₂ thoát ra ở điều kiện chuẩn (25 °C, 1 bar) theo đơn vị lít. (Biết 1 mol khí ở đkc chiếm 24,79 L; làm tròn kết quả đến hàng phần trăm).",
+        ans: ["7.44", "7,44"],
+        exp: "n(glucose) = 36 / 180 = 0,2 mol. C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. n(CO₂) = 2 × 0,2 × 0,75 = 0,3 mol. V(CO₂) = 0,3 × 24,79 = 7,437 L ≈ 7,44 L."
+      },
+      {
+        id: "p3_3",
+        q: "Cho 0,15 mol glycine (NH₂–CH₂–COOH) tác dụng vừa đủ với V mL dung dịch NaOH 1 M. Tính giá trị của V.",
+        ans: ["150"],
+        exp: "Glycine có 1 nhóm –COOH nên n(NaOH) = n(glycine) = 0,15 mol. V = 0,15 / 1 = 0,15 L = 150 mL."
+      },
+      {
+        id: "p3_4",
+        q: "Một đoạn mạch polymer polyethylene (–CH₂–CH₂–)ₙ có phân tử khối trung bình là 84 000 amu. Tính hệ số trùng hợp (số mắc xích n) của đoạn mạch polymer đó.",
+        ans: ["3000"],
+        exp: "M(mắc xích C₂H₄) = 28 amu. Hệ số trùng hợp n = 84 000 / 28 = 3000."
+      },
+      {
+        id: "p3_5",
+        q: "Điện phân dung dịch CuSO₄ với điện cực trơ bằng dòng điện có cường độ không đổi I = 5 A trong thời gian t = 1930 giây. Tính khối lượng kim loại đồng (Cu) bám trên cathode theo đơn vị gam (cho F = 96 500 C/mol, M(Cu) = 64).",
+        ans: ["3.2", "3,2"],
+        exp: "n(e) = (I × t) / F = (5 × 1930) / 96 500 = 0,1 mol. Cu²⁺ + 2e → Cu ⇒ n(Cu) = 0,05 mol. m(Cu) = 0,05 × 64 = 3,2 gam."
+      }
+    ];
+
+    function renderExam() {
+      const p1Div = document.getElementById("part1-container");
+      part1Questions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card_${item.id}`;
+        const optsHtml = item.opts.map((opt, oi) => `
+          <label class="opt" id="lbl_${item.id}_${oi}">
+            <input type="radio" name="${item.id}" value="${oi}" onchange="updateProgress()" />
+            <span>${opt}</span>
+          </label>
+        `).join("");
+        card.innerHTML = `
+          <div class="q-title"><span class="q-num">Câu ${idx + 1}:</span> ${item.q}</div>
+          <div class="options-grid">${optsHtml}</div>
+          <div class="explain" id="exp_${item.id}"><strong>Lời giải:</strong> ${item.exp}</div>
+        `;
+        p1Div.appendChild(card);
+      });
+
+      const p2Div = document.getElementById("part2-container");
+      part2Questions.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card_${item.id}`;
+        const rowsHtml = item.items.map(sub => `
+          <tr id="row_${item.id}_${sub.key}">
+            <td><strong>${sub.key})</strong> ${sub.text}</td>
+            <td class="center"><input type="radio" name="${item.id}_${sub.key}" value="true" onchange="updateProgress()" /></td>
+            <td class="center"><input type="radio" name="${item.id}_${sub.key}" value="false" onchange="updateProgress()" /></td>
+          </tr>
+        `).join("");
+        card.innerHTML = `
+          <div class="q-title">${item.stem}</div>
+          <table class="tf-table">
+            <thead>
+              <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="explain" id="exp_${item.id}">
+            <strong>Giải thích chi tiết:</strong><br/>
+            ${item.items.map(s => `• <strong>${s.key})</strong> ${s.exp}`).join("<br/>")}
+          </div>
+        `;
+        p2Div.appendChild(card);
+      });
+
+      const p3Div = document.getElementById("part3-container");
+      part3Questions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card_${item.id}`;
+        card.innerHTML = `
+          <div class="q-title"><span class="q-num">Câu ${idx + 1}:</span> ${item.q}</div>
+          <div class="sa-input-row">
+            <label for="inp_${item.id}"><strong>Đáp số:</strong></label>
+            <input type="text" id="inp_${item.id}" placeholder="Nhập số..." oninput="updateProgress()" />
+          </div>
+          <div class="explain" id="exp_${item.id}"><strong>Đáp án đúng: ${item.ans[0].replace('.', ',')}</strong><br/><strong>Lời giải:</strong> ${item.exp}</div>
+        `;
+        p3Div.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      let count = 0;
+      part1Questions.forEach(item => {
+        if (document.querySelector(`input[name="${item.id}"]:checked`)) count++;
+      });
+      part2Questions.forEach(item => {
+        item.items.forEach(sub => {
+          if (document.querySelector(`input[name="${item.id}_${sub.key}"]:checked`)) count++;
+        });
+      });
+      part3Questions.forEach(item => {
+        if (document.getElementById(`inp_${item.id}`).value.trim() !== "") count++;
+      });
+      document.getElementById("progress-info").textContent = `Đã trả lời: ${count} / 35 lệnh hỏi`;
+    }
+
+    let timeLeft = 45 * 60;
+    let submitted = false;
+    const timerInterval = setInterval(() => {
+      if (submitted) return;
+      timeLeft--;
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `${m}:${s}`;
+      if (timeLeft <= 300) document.getElementById("timer-box").classList.add("urgent");
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        gradeExam();
+      }
+    }, 1000);
+
+    function gradeExam() {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+
+      let s1 = 0, s2 = 0, s3 = 0;
+
+      part1Questions.forEach(item => {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        const card = document.getElementById(`card_${item.id}`);
+        document.getElementById(`lbl_${item.id}_${item.ans}`).classList.add("is-right");
+        if (chosen && Number(chosen.value) === item.ans) {
+          s1 += 0.25;
+          card.classList.add("correct");
+        } else {
+          if (chosen) document.getElementById(`lbl_${item.id}_${chosen.value}`).classList.add("is-wrong");
+          card.classList.add("wrong");
+        }
+        document.getElementById(`exp_${item.id}`).classList.add("show");
+      });
+
+      part2Questions.forEach(item => {
+        item.items.forEach(sub => {
+          const chosen = document.querySelector(`input[name="${item.id}_${sub.key}"]:checked`);
+          const row = document.getElementById(`row_${item.id}_${sub.key}`);
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            s2 += 0.25;
+            row.classList.add("tf-right");
+          } else {
+            row.classList.add("tf-wrong");
+          }
+        });
+        document.getElementById(`exp_${item.id}`).classList.add("show");
+      });
+
+      part3Questions.forEach(item => {
+        const val = document.getElementById(`inp_${item.id}`).value.trim().replace(/\s+/g, "");
+        const card = document.getElementById(`card_${item.id}`);
+        if (item.ans.includes(val)) {
+          s3 += 0.5;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+        }
+        document.getElementById(`exp_${item.id}`).classList.add("show");
+      });
+
+      document.querySelectorAll('#exam-form input').forEach(el => el.disabled = true);
+      const submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đã nộp bài";
+      submitBtn.style.opacity = "0.7";
+
+      const total = s1 + s2 + s3;
+      const fmt = n => n.toFixed(2).replace(".", ",");
+      const name = document.getElementById("student-name").value.trim() || "Chưa nhập họ tên";
+      const cls = document.getElementById("student-class").value.trim() || "—";
+      const sbd = document.getElementById("student-sbd").value.trim() || "—";
+
+      document.getElementById("result-student").textContent = `Thí sinh: ${name} | Lớp: ${cls} | SBD: ${sbd}`;
+      document.getElementById("total-score").textContent = `${fmt(total)} / 10,00`;
+      document.getElementById("score-p1").textContent = `${fmt(s1)} / 4,50`;
+      document.getElementById("score-p2").textContent = `${fmt(s2)} / 3,00`;
+      document.getElementById("score-p3").textContent = `${fmt(s3)} / 2,50`;
+      const panel = document.getElementById("result-panel");
+      panel.classList.add("show");
+      panel.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("submit-btn").addEventListener("click", () => {
+      if (confirm("Bạn có chắc chắn muốn nộp bài và xem điểm ngay?")) {
+        gradeExam();
+      }
+    });
+
+    renderExam();
+  </script>
+</body>
+</html>
